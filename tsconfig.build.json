@@ -1,0 +1,14 @@
+{
+  // What laptops install (npm run build): src/ as JavaScript in dist/. Node does not take types out
+  // of files inside node_modules, so this part ships compiled. Our comments stay here.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "removeComments": true,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src/**/*.ts"]
+}

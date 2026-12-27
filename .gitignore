@@ -1,0 +1,25 @@
+# Notes kept out of git
+private
+
+node_modules/
+
+# The laptop package, compiled from src/ (npm run build)
+/dist/
+
+# The source maps of a server image (npm run image:maps)
+/maps/
+
+# The setup folder of a release (npm run deliver)
+/delivery/
+.wisdom/
+.claude/settings.local.json
+.env
+.env.*
+
+# The Wisdom server's own data when run here (npm run server)
+/data/
+/server/data/
+
+# The setup's own settings and secrets (server/SETUP.md)
+/server/secrets/
+/server/backups/

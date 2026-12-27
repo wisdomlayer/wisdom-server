@@ -1,0 +1,44 @@
+# The Wisdom server behind HTTPS, on one machine. SETUP.md says how to fill in .env.
+name: wisdom
+
+services:
+  wisdom:
+    image: ${WISDOM_IMAGE:?set WISDOM_IMAGE in .env}
+    restart: unless-stopped
+    environment:
+      WISDOM_PUBLIC_URL: https://${WISDOM_DOMAIN:?set WISDOM_DOMAIN in .env}
+      WISDOM_BACKUP_DIR: /backups
+      WISDOM_BACKUP_DAYS: ${WISDOM_BACKUP_DAYS:-14}
+      WISDOM_GITHUB_OWNER: ${WISDOM_GITHUB_OWNER:-}
+      WISDOM_GITHUB_CLIENT_ID: ${WISDOM_GITHUB_CLIENT_ID:-}
+      WISDOM_GITHUB_CLIENT_SECRET_FILE: ${WISDOM_GITHUB_OWNER:+/secrets/client-secret}
+      WISDOM_GITHUB_PRIVATE_KEY_FILE: ${WISDOM_GITHUB_OWNER:+/secrets/private-key.pem}
+      WISDOM_GITHUB_WEBHOOK_SECRET_FILE: ${WISDOM_GITHUB_WEBHOOK:+/secrets/webhook-secret}
+      WISDOM_GITHUB_URL: ${WISDOM_GITHUB_URL:-}
+    volumes:
+      - data:/data
+      - ${WISDOM_BACKUPS:?set WISDOM_BACKUPS in .env}:/backups
+      - ${WISDOM_SECRETS:-./secrets}:/secrets:ro
+    # No port of its own: only Caddy, beside it, reaches it.
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      wisdom:
+        condition: service_healthy
+    environment:
+      WISDOM_DOMAIN: ${WISDOM_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${WISDOM_SECRETS:-./secrets}:/secrets:ro
+      - certificates:/data
+
+volumes:
+  data:
+    # A restore goes into a new one, and the old one stays as it was (SETUP.md).
+    name: ${WISDOM_DATA_VOLUME:-wisdom-data}
+  certificates:

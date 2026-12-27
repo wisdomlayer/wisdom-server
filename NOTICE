@@ -1,0 +1,8 @@
+Wisdom Server
+Copyright 2026 Swaraj Kumar Biswal and Swadhin Biswal
+
+The server and its dashboard (server/) are under the GNU Affero General Public License, version 3 only.
+Everything else, which is what runs on laptops, is under the Apache License, version 2.0.
+Each folder's LICENSE file has the text.
+
+The dashboard includes the IBM Plex fonts, Copyright 2017 IBM Corp., under the SIL Open Font License 1.1.

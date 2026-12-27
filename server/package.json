@@ -1,0 +1,22 @@
+{
+  "name": "wisdom-server",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "The Wisdom server: the team's Wisdom data, people's own sessions and who may read what, in the company's own cloud. Never published to npm; shipped as a container.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@wisdomlayer/wisdom": "0.13.0"
+  },
+  "devDependencies": {
+    "@wisdomlayer/enterprise": "file:..",
+    "esbuild": "0.28.2"
+  }
+}

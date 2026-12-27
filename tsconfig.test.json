@@ -1,0 +1,9 @@
+{
+  // The tests: checked against the real signatures, but their own helpers may leave types out.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noImplicitAny": false,
+    "useUnknownInCatchVariables": false
+  },
+  "include": ["test/**/*.ts", "server/test/**/*.ts"]
+}

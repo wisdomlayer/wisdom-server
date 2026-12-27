@@ -1,0 +1,13 @@
+# HTTPS in front of the Wisdom server. Caddy gets the certificate by itself and renews it, when
+# the address is public and ports 80 and 443 are open.
+{$WISDOM_DOMAIN} {
+	# An address only your own network knows: put your company's certificate in the secrets folder
+	# and take the # off the next line.
+	# tls /secrets/certificate.pem /secrets/certificate-key.pem
+
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy wisdom:8787 {
+		# Live updates: each one goes out as it comes.
+		flush_interval -1
+	}
+}

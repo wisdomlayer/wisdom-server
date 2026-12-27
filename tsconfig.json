@@ -1,0 +1,17 @@
+{
+  // The check (npm run check): everything, emitting nothing. Node runs the server's and the tests'
+  // .ts files as they are, by taking the types out, so only syntax it can take out is allowed.
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/**/*.ts", "server/src/**/*.ts", "server/*.ts"]
+}
