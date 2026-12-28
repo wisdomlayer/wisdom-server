@@ -33,11 +33,13 @@ Sessions contain pieces of your code, so the server's copy deserves the same car
 | --- | --- |
 | Work with an agent | Nothing changes. The agent never talks to the server to be recorded |
 | Commit | Nothing changes. The record is kept in your `.git` |
-| Run `git push` | Your code is pushed. Wisdom says what it could not send, and sends it with a later push |
+| Run `git push` | Your code is pushed. Wisdom says what it could not send. Once the server is back, send it with `wisdom team push` on the same branch, or push that branch again |
 | Read your own sessions | Works, from your laptop |
 | Read a teammate's | Works for those already brought to your laptop. The rest wait for the server |
 
-Two things can make you wait. A push sends the sessions before it finishes, so a long one takes a little longer, and a server that is reachable but stuck can hold it up for minutes; `git push --no-verify` skips Wisdom and any other push hook. And the [CI check](server/SETUP.md#7-ci) needs the server: a pull request waits for it only if you make that check required on GitHub.
+Send what was missed before the branch is squash-merged or deleted: after that, a later push does not pick it up.
+
+Two things can make you wait. A push sends the sessions before it finishes, so a long one takes a little longer, and a server that is reachable but stuck can hold it up for minutes. If that happens, press Ctrl+C and run `git push --no-verify`, which skips Wisdom and any other push hook; once the server answers again, run `wisdom team push` on the same branch. And the [CI check](server/SETUP.md#7-ci) needs the server: a pull request waits for it only if you make that check required on GitHub.
 
 ### In a project that already exists
 
