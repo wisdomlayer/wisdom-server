@@ -13,10 +13,10 @@
     "test": "node --test \"test/*.test.ts\""
   },
   "dependencies": {
-    "@wisdomlayer/wisdom": "0.13.0"
+    "@wisdomlayer/wisdom": "0.14.2"
   },
   "devDependencies": {
-    "@wisdomlayer/enterprise": "file:..",
+    "@wisdomlayer/server": "file:..",
     "esbuild": "0.28.2"
   }
 }

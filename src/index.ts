@@ -1,4 +1,4 @@
-// What Wisdom loads from @wisdomlayer/enterprise: stores by name, read filters, and one command
+// What Wisdom loads from @wisdomlayer/server: stores by name, read filters, and one command
 // group, `wisdom server …`.
 import { wisdomServerStore } from './store.ts';
 import type { StoreMaker } from './wisdom-store.d.ts';

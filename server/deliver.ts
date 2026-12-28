@@ -62,7 +62,7 @@ function deliver(machine: string): void {
   fs.writeFileSync(path.join(source, 'package.json'), JSON.stringify(about, null, 2) + '\n');
   run(process.execPath, [npm, 'pack', '--ignore-scripts', '--pack-destination', temp], source);
   fs.unlinkSync(path.join(source, 'node_modules'));
-  const laptop = `wisdomlayer-enterprise-${version}.tgz`;
+  const laptop = `wisdomlayer-server-${version}.tgz`;
   checkLaptopFile(unpacked(path.join(temp, laptop), path.join(temp, 'laptop')));
 
   // Made whole beside it, then moved: a failure leaves no half a delivery.

@@ -2,7 +2,7 @@
 
 For whoever runs your company's server. It takes one Linux machine with Docker, an address such as `wisdom.acme.com`, and a second disk or network folder for backups. Everything stays on that machine: people's recorded sessions, which contain code, and the team's records.
 
-You need one folder, the setup folder. It comes with each [release](https://github.com/wisdomlayer/wisdom-server/releases); or make it from the source, with Node 24 and Docker: `npm ci && npm ci --prefix server && npm run deliver`. It holds this guide, the licence (`LICENSE`: the GNU AGPL, version 3), the server's image (`wisdom-server-….tar`), its settings, and the file for everyone's laptop (`wisdomlayer-enterprise-….tgz`). Put it on the machine and run the commands in it. `sha256sum -c SHA256SUMS` says whether it arrived whole.
+You need one folder, the setup folder. It comes with each [release](https://github.com/wisdomlayer/wisdom-server/releases); or make it from the source, with Node 24 and Docker: `npm ci && npm ci --prefix server && npm run deliver`. It holds this guide, the licence (`LICENSE`: the GNU AGPL, version 3), the server's image (`wisdom-server-….tar`), its settings, and the file for everyone's laptop (`wisdomlayer-server-….tgz`). Put it on the machine and run the commands in it. `sha256sum -c SHA256SUMS` says whether it arrived whole.
 
 ## 1. The machine
 
@@ -62,15 +62,17 @@ server: https://wisdom.acme.com
 
 ## 6. Everyone's laptop
 
-This package is not on npm. Its file, `wisdomlayer-enterprise-<version>.tgz`, is in the setup folder; put it where your team can get it. Then each person:
+Each person:
 
 ```sh
-npm install -g @wisdomlayer/wisdom@0.13.0 ./wisdomlayer-enterprise-0.1.0.tgz
+npm install -g @wisdomlayer/wisdom@0.14.2 @wisdomlayer/server@0.2.0
 wisdom server login https://wisdom.acme.com
 wisdom connect               # in each repository: records the coding agents started there
 wisdom server setup          # in each repository
 wisdom doctor                # says whether everything is in place
 ```
+
+If your laptops cannot reach npm, the package's file, `wisdomlayer-server-<version>.tgz`, is in the setup folder too.
 
 Install the coding agents (Claude Code, Codex) before `wisdom connect`, or run it again after: without it nothing is recorded. If your repository already has a skill with the name of one of ours, `setup` leaves yours as it is and says so.
 
@@ -82,7 +84,7 @@ When GitHub merges a pull request by squash or rebase, it makes new commits. A C
 
 The token reads that repository's team data and adds links, nothing else. It works only while the Admin who made it can read the repository, and stops when they are removed from the team.
 
-Put the package's file in the repository, as `.github/wisdom-enterprise.tgz`, and add `.github/workflows/wisdom.yml`. If `wisdom connect` already made a file there that calls Wisdom's shared workflow, replace it: that one does not know about your server. GitHub's machines have to be able to reach the server; if they cannot, use a runner inside your network.
+Add `.github/workflows/wisdom.yml`. If `wisdom connect` already made a file there that calls Wisdom's shared workflow, replace it: that one does not know about your server. GitHub's machines have to be able to reach the server; if they cannot, use a runner inside your network.
 
 ```yaml
 name: wisdom
@@ -104,7 +106,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: npm install -g @wisdomlayer/wisdom@0.13.0 ./.github/wisdom-enterprise.tgz
+      - run: npm install -g @wisdomlayer/wisdom@0.14.2 @wisdomlayer/server@0.2.0
       # The server's token goes to these two steps only, never to what installs.
       - if: github.event_name == 'pull_request'
         run: wisdom team check --range "origin/${{ github.base_ref }}..HEAD"

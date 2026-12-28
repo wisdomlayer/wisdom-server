@@ -3,8 +3,6 @@ import type { AddressInfo } from 'node:net';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { createApp } from '../server/src/app.ts';
 import { fakeGitHub } from './helpers/fake-github.ts';
@@ -62,18 +60,6 @@ test('glance and open: what they take, and a server from before them', async t =
     const said = await run(args);
     assert.equal(said.code, 1); assert.match(said.out, says);
   }
-});
-
-test('the earlier name does nothing but say the new one, and never repeats a token', () => {
-  const old = (...args: string[]) => { const r = spawnSync(process.execPath, [fileURLToPath(new URL('../dist/cli.js', import.meta.url)), ...args], { encoding: 'utf8' }); return { code: r.status, out: r.stdout, err: r.stderr }; };
-  const login = old('login', 'https://wisdom.example', '--token', 'wse_secret');
-  assert.deepEqual([login.code, login.out], [1, '']);
-  assert.match(login.err, /^wisdom-enterprise login is now: wisdom server login, with the same arguments\. Nothing was done\./);
-  assert.doesNotMatch(login.err, /wse_secret/);
-  assert.match(old('read', 'asha/x').err, /^wisdom-enterprise read is now: wisdom server glance <session>, and for one turn wisdom server open t5 --capture <session>\./);
-  assert.match(old('commit', 'abc1234').err, /^wisdom-enterprise commit is now: wisdom server glance --commit <sha>\./);
-  assert.match(old().err, /^wisdom-enterprise is now: wisdom server\. Nothing/);
-  assert.match(old('wse_secret').err, /^wisdom-enterprise is now: wisdom server\. Nothing/);
 });
 
 test('the first command after an upgrade brings the project\'s skills up to date, and says so once', async t => {
